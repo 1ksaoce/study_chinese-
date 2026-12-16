@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <meta name="apple-mobile-web-app-title" content="YLAG Chinese">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="apple-touch-icon" href="avatar-icon.png">
+    <link rel="icon" type="image/jpeg" href="avatar.jpg">
+
+    <title>YLAG Chinese - Học Tiếng Trung Toàn Diện</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://unpkg.com/pinyin-pro"></script>
+    <script src="https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/full.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="app-brand">
+                <img src="avatar.jpg" alt="Avatar" class="app-avatar" width="45" height="45" loading="eager" decoding="async">
+                YLAG CHINESE
+            </div>
+            <button type="button" class="nav-btn active" data-tab="vocab"><i class="fas fa-book"></i> <span>Từ vựng</span> <span id="badge-due-vocab" class="nav-due-badge" style="display:none;">0</span></button>
+            <button type="button" class="nav-btn" data-tab="grammar"><i class="fas fa-sitemap"></i> <span>Ngữ pháp</span> <span id="badge-due-patterns" class="nav-due-badge" style="display:none;">0</span></button>
+            <button type="button" class="nav-btn" data-tab="drill"><i class="fas fa-dumbbell"></i> <span>Luyện câu</span> <span id="badge-due-sentences" class="nav-due-badge" style="display:none;">0</span></button>
+            <div class="lang-mode-group header-lang-group" title="Chế độ hiển thị song ngữ">
+                <button type="button" class="lang-mode-btn active" data-lang="both">VI+EN</button>
+                <button type="button" class="lang-mode-btn" data-lang="vi">VI</button>
+                <button type="button" class="lang-mode-btn" data-lang="en">EN</button>
+            </div>
+            <button type="button" id="sync-status-pill" class="sync-pill" style="display:none;" title="Trạng thái đồng bộ Supabase"></button>
+            <button type="button" id="btn-open-settings" class="nav-btn nav-btn-icon" title="Cài đặt"><i class="fas fa-cog"></i></button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==========================================
+             TAB 1: TỪ VỰNG (Giữ 4 sub-view cũ)
+             ========================================== -->
+        <section id="tab-vocab" class="main-tab-content active">
+            <div class="sub-nav-bar">
+                <button type="button" class="sub-nav-btn active" data-subtab="list"><i class="fas fa-list"></i> Danh sách</button>
+                <button type="button" class="sub-nav-btn" data-subtab="add"><i class="fas fa-plus"></i> Thêm từ</button>
+                <button type="button" class="sub-nav-btn" data-subtab="review"><i class="fas fa-gamepad"></i> Ôn tập</button>
+                <button type="button" class="sub-nav-btn" data-subtab="mastered"><i class="fas fa-archive"></i> Đã ẩn</button>
+            </div>
+
+            <!-- Sub-view: Danh sách -->
+            <div id="vocab-sub-list" class="sub-tab-content active">
+                <div class="toolbar-row">
+                    <div class="search-container" style="flex:1; margin-bottom:0;">
+                        <input type="text" id="search-list" class="search-input" placeholder="🔍 Tìm kiếm chữ Hán, pinyin hoặc nghĩa...">
+                    </div>
+                    <div class="category-filter-group">
+                        <button type="button" class="category-filter-btn active" data-cat="all">Tất cả</button>
+                        <button type="button" class="category-filter-btn" data-cat="content">Thực từ</button>
+                        <button type="button" class="category-filter-btn" data-cat="function">Hư từ</button>
+                    </div>
+                </div>
+                <div id="flashcard-grid" class="grid-container"></div>
+            </div>
+
+            <!-- Sub-view: Thêm từ -->
+            <div id="vocab-sub-add" class="sub-tab-content">
+                <form id="add-word-form" class="form-container">
+                    <h2>Thêm Từ Mới</h2>
+                    <div class="input-group">
+                        <label>Chữ Hán (Hanzi):</label>
+                        <div class="input-with-btn">
+                            <input type="text" id="input-hanzi" required placeholder="Nhập chữ Hán vào đây..." lang="zh-CN">
+                            <button type="button" id="btn-autofill-word" class="btn-autofill">
+                                <i class="fas fa-magic"></i> Điền tự động
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="input-group">
+                            <label>Phiên âm (Pinyin):</label>
+                            <input type="text" id="input-pinyin" required placeholder="Sẽ tự động điền">
+                        </div>
+                        <div class="input-group">
+                            <label>Phân loại từ:</label>
+                            <select id="input-word-category">
+                                <option value="content">Thực từ (Content word)</option>
+                                <option value="function">Hư từ / Chức năng (Function word)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Từ loại:</label>
+                        <input type="text" id="input-type" list="pos-options" required placeholder="Danh từ, Động từ, Tính từ...">
+                        <datalist id="pos-options">
+                            <option value="Noun (Danh từ)">
+                            <option value="Verb (Động từ)">
+                            <option value="Adj (Tính từ)">
+                            <option value="Adv (Trạng từ)">
+                            <option value="Pronoun (Đại từ)">
+                            <option value="Measure (Lượng từ)">
+                            <option value="Prep (Giới từ)">
+                            <option value="Conj (Liên từ)">
+                            <option value="Particle (Trợ từ)">
+                        </datalist>
+                    </div>
+
+                    <div class="input-group">
+                        <label>English Definition:</label>
+                        <textarea id="input-en" placeholder="Nghĩa tiếng Anh..." lang="en"></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>Nghĩa tiếng Việt:</label>
+                        <textarea id="input-vi" required placeholder="Nghĩa tiếng Việt..." lang="vi"></textarea>
+                    </div>
+
+                    <div class="sub-form-box">
+                        <label class="sub-form-title">📖 Câu ví dụ (Tùy chọn):</label>
+                        <div class="input-group">
+                            <input type="text" id="input-example-zh" placeholder="Câu tiếng Trung..." lang="zh-CN">
+                        </div>
+                        <div class="input-group">
+                            <input type="text" id="input-example-pinyin" placeholder="Pinyin câu ví dụ (tự động điền)...">
+                        </div>
+                        <div class="input-group">
+                            <input type="text" id="input-example-vi" placeholder="Nghĩa tiếng Việt của câu..." lang="vi">
+                        </div>
+                        <div class="input-group" style="margin-bottom: 0;">
+                            <input type="text" id="input-example-en" placeholder="English translation of example..." lang="en">
+                        </div>
+                    </div>
+
+                    <div class="sub-form-box">
+                        <div class="sub-form-header">
+                            <label class="sub-form-title" style="margin-bottom:0;">🔗 Cụm từ đi kèm (Collocations):</label>
+                            <button type="button" id="btn-add-collocation-row" class="btn-mini-add"><i class="fas fa-plus"></i> Thêm cụm</button>
+                        </div>
+                        <div id="add-collocations-list" class="collocations-editor"></div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="width: 100%;">Lưu từ mới</button>
+                </form>
+
+                <div class="form-container json-manage-box">
+                    <h3 style="margin-bottom: 12px; color: #495057;">Quản lý Dữ liệu JSON</h3>
+                    <div class="json-actions-row">
+                        <button type="button" id="btn-export-json" class="btn-success"><i class="fas fa-download"></i> Xuất JSON v2.0</button>
+                        <label class="btn-primary" style="cursor: pointer;">
+                            <i class="fas fa-upload"></i> Nhập File JSON
+                            <input type="file" id="input-import-json-file" accept=".json" style="display: none;">
+                        </label>
+                        <button type="button" id="btn-paste-json-vocab" class="btn-autofill"><i class="fas fa-paste"></i> Dán JSON nhanh</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-view: Ôn tập -->
+            <div id="vocab-sub-review" class="sub-tab-content">
+                <div id="review-container" class="review-card">
+                    <div class="empty-state">Nhấn "Bắt đầu ôn tập" để kiểm tra từ vựng.</div>
+                </div>
+                <div id="default-controls" class="review-controls">
+                    <button type="button" id="btn-start-review" class="btn-primary">Bắt đầu ôn tập</button>
+                </div>
+                <div id="srs-controls" class="srs-buttons" style="display: none;">
+                    <button type="button" class="btn-srs btn-srs-1" data-level="1">
+                        <span class="key-hint">Phím 1</span><span class="label">Lại</span><span class="time">30 phút</span>
+                    </button>
+                    <button type="button" class="btn-srs btn-srs-2" data-level="2">
+                        <span class="key-hint">Phím 2</span><span class="label">Khó</span><span class="time">1-2 ngày</span>
+                    </button>
+                    <button type="button" class="btn-srs btn-srs-3" data-level="3">
+                        <span class="key-hint">Phím 3</span><span class="label">Tốt</span><span class="time">3-5 ngày</span>
+                    </button>
+                    <button type="button" class="btn-srs btn-srs-4" data-level="4">
+                        <span class="key-hint">Phím 4</span><span class="label">Dễ</span><span class="time">5-7 ngày</span>
+                    </button>
+                    <button type="button" class="btn-srs btn-srs-5" data-level="5">
+                        <span class="key-hint">Phím 5</span><span class="label">Thành thạo</span><span class="time">8-20 ngày</span>
+                    </button>
+                    <button type="button" class="btn-srs btn-srs-6" data-level="6">
+                        <span class="key-hint">Phím 6</span><span class="label">Đã nhớ</span><span class="time">Ẩn luôn</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sub-view: Đã ẩn -->
+            <div id="vocab-sub-mastered" class="sub-tab-content">
+                <div class="search-container">
+                    <input type="text" id="search-mastered" class="search-input" placeholder="🔍 Tìm kiếm chữ Hán, pinyin hoặc nghĩa...">
+                </div>
+                <div id="mastered-grid" class="grid-container"></div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             TAB 2: NGỮ PHÁP (Patterns)
+             ========================================== -->
+        <section id="tab-grammar" class="main-tab-content">
+            <div class="toolbar-row">
+                <div class="search-container" style="flex:1; margin-bottom:0;">
+                    <input type="text" id="search-grammar" class="search-input" placeholder="🔍 Tìm mẫu ngữ pháp, cấu trúc [A]...[B] hoặc giải thích...">
+                </div>
+                <div class="toolbar-actions">
+                    <button type="button" id="btn-open-add-pattern" class="btn-primary"><i class="fas fa-plus"></i> Thêm mẫu</button>
+                    <button type="button" id="btn-paste-json-grammar" class="btn-autofill"><i class="fas fa-paste"></i> Dán JSON</button>
+                </div>
+            </div>
+            <div id="grammar-grid" class="grid-container grammar-grid"></div>
+        </section>
+
+        <!-- ==========================================
+             TAB 3: LUYỆN CÂU (Sentences & Drills)
+             ========================================== -->
+        <section id="tab-drill" class="main-tab-content">
+            <div class="sub-nav-bar">
+                <button type="button" class="sub-nav-btn active" data-subtab="practice"><i class="fas fa-play-circle"></i> Luyện tập</button>
+                <button type="button" class="sub-nav-btn" data-subtab="list"><i class="fas fa-align-left"></i> Danh sách câu</button>
+                <button type="button" class="sub-nav-btn" data-subtab="add"><i class="fas fa-plus"></i> Thêm câu</button>
+            </div>
+
+            <!-- Sub-view: Luyện tập -->
+            <div id="drill-sub-practice" class="sub-tab-content active">
+                <div class="drill-toolbar">
+                    <div class="drill-mode-group">
+                        <button type="button" class="drill-mode-btn active" data-mode="chunk"><i class="fas fa-random"></i> Chunk Scramble</button>
+                        <button type="button" class="drill-mode-btn" data-mode="cloze"><i class="fas fa-puzzle-piece"></i> Grammar Cloze</button>
+                        <button type="button" class="drill-mode-btn" data-mode="slot"><i class="fas fa-th-large"></i> Slot Drill</button>
+                    </div>
+                    <div class="lang-mode-group">
+                        <button type="button" class="lang-mode-btn active" data-lang="both">VI + EN</button>
+                        <button type="button" class="lang-mode-btn" data-lang="vi">Chỉ VI</button>
+                        <button type="button" class="lang-mode-btn" data-lang="en">Chỉ EN</button>
+                    </div>
+                </div>
+                <div id="drill-practice-stage"></div>
+            </div>
+
+            <!-- Sub-view: Danh sách câu -->
+            <div id="drill-sub-list" class="sub-tab-content">
+                <div class="toolbar-row">
+                    <div class="search-container" style="flex:1; margin-bottom:0;">
+                        <input type="text" id="search-sentences" class="search-input" placeholder="🔍 Tìm câu tiếng Trung, pinyin hoặc nghĩa...">
+                    </div>
+                    <button type="button" id="btn-paste-json-drill" class="btn-autofill"><i class="fas fa-paste"></i> Dán JSON</button>
+                </div>
+                <div id="sentence-grid" class="grid-container"></div>
+            </div>
+
+            <!-- Sub-view: Thêm/Sửa câu -->
+            <div id="drill-sub-add" class="sub-tab-content">
+                <form id="add-sentence-form" class="form-container">
+                    <h2 id="sentence-form-title">Thêm Câu Luyện Tập</h2>
+
+                    <div class="input-group">
+                        <label>Câu tiếng Trung (Hanzi):</label>
+                        <div class="input-with-btn">
+                            <input type="text" id="sentence-hanzi" required placeholder="VD: 我把作业写完了。" lang="zh-CN">
+                            <button type="button" id="btn-autofill-sentence" class="btn-autofill">
+                                <i class="fas fa-magic"></i> Điền tự động
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Pinyin cả câu:</label>
+                        <input type="text" id="sentence-pinyin" placeholder="Sẽ tự động điền...">
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="input-group">
+                            <label>Nghĩa tiếng Việt:</label>
+                            <input type="text" id="sentence-meaning-vi" placeholder="Nghĩa tiếng Việt..." lang="vi">
+                        </div>
+                        <div class="input-group">
+                            <label>English Meaning:</label>
+                            <input type="text" id="sentence-meaning-en" placeholder="English meaning..." lang="en">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Tách cụm Chunks (phân cách bằng dấu <code>|</code>):</label>
+                        <input type="text" id="sentence-chunks-pipe" placeholder="VD: 我 | 把作业 | 写完了">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Liên kết mẫu Ngữ pháp (Tùy chọn):</label>
+                        <select id="sentence-pattern-select">
+                            <option value="">-- Không gắn mẫu ngữ pháp --</option>
+                        </select>
+                    </div>
+
+                    <div class="sub-form-box">
+                        <label class="sub-form-title">🧩 Cấu hình Grammar Cloze (Tùy chọn):</label>
+                        <div class="form-row-2">
+                            <div class="input-group">
+                                <input type="text" id="sentence-cloze-target" placeholder="Từ cần ẩn (VD: 把)" lang="zh-CN">
+                            </div>
+                            <div class="input-group">
+                                <input type="number" id="sentence-cloze-occurrence" min="1" value="1" placeholder="Lần xuất hiện (1, 2...)">
+                            </div>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="input-group">
+                                <input type="text" id="sentence-cloze-hint-vi" placeholder="Gợi ý VI">
+                            </div>
+                            <div class="input-group">
+                                <input type="text" id="sentence-cloze-hint-en" placeholder="Hint EN">
+                            </div>
+                        </div>
+                        <div class="input-group" style="margin-bottom:0;">
+                            <input type="text" id="sentence-cloze-options" placeholder="Các lựa chọn nhiễu, cách nhau dấu phẩy (VD: 把, 被, 让, 给)">
+                        </div>
+                    </div>
+
+                    <div style="display:flex; gap:10px;">
+                        <button type="submit" class="btn-primary" style="flex:1;">Lưu câu</button>
+                        <button type="button" id="btn-cancel-edit-sentence" class="btn-danger" style="display:none;">Hủy sửa</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Sửa Từ -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content form-container">
+            <h3>Sửa Từ Vựng</h3>
+            <input type="hidden" id="edit-id">
+            <div class="form-row-2">
+                <div class="input-group">
+                    <label>Chữ Hán:</label>
+                    <input type="text" id="edit-hanzi" required>
+                </div>
+                <div class="input-group">
+                    <label>Phân loại:</label>
+                    <select id="edit-word-category">
+                        <option value="content">Thực từ</option>
+                        <option value="function">Hư từ</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row-2">
+                <div class="input-group">
+                    <label>Pinyin:</label>
+                    <input type="text" id="edit-pinyin" required>
+                </div>
+                <div class="input-group">
+                    <label>Từ loại:</label>
+                    <input type="text" id="edit-type" list="pos-options">
+                </div>
+            </div>
+            <div class="input-group">
+                <label>English:</label>
+                <textarea id="edit-en"></textarea>
+            </div>
+            <div class="input-group">
+                <label>Tiếng Việt:</label>
+                <textarea id="edit-vi" required></textarea>
+            </div>
+
+            <div class="sub-form-box">
+                <label class="sub-form-title">📖 Câu ví dụ:</label>
+                <div class="input-group">
+                    <input type="text" id="edit-example-zh" placeholder="Câu tiếng Trung...">
+                </div>
+                <div class="input-group">
+                    <input type="text" id="edit-example-pinyin" placeholder="Pinyin câu ví dụ...">
+                </div>
+                <div class="input-group">
+                    <input type="text" id="edit-example-vi" placeholder="Nghĩa tiếng Việt của câu...">
+                </div>
+                <div class="input-group" style="margin-bottom: 0;">
+                    <input type="text" id="edit-example-en" placeholder="English meaning of example...">
+                </div>
+            </div>
+
+            <div class="sub-form-box">
+                <div class="sub-form-header">
+                    <label class="sub-form-title" style="margin-bottom:0;">🔗 Cụm từ đi kèm:</label>
+                    <button type="button" id="btn-edit-collocation-row" class="btn-mini-add"><i class="fas fa-plus"></i> Thêm</button>
+                </div>
+                <div id="edit-collocations-list" class="collocations-editor"></div>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button type="button" id="btn-save-edit-word" class="btn-success" style="flex: 1;">Lưu</button>
+                <button type="button" id="btn-cancel-edit-word" class="btn-danger" style="flex: 1;">Hủy</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Thêm/Sửa Mẫu Ngữ Pháp -->
+    <div id="pattern-modal" class="modal">
+        <div class="modal-content form-container">
+            <h3 id="pattern-modal-title">Thêm Mẫu Ngữ Pháp</h3>
+            <form id="pattern-form">
+                <div class="input-group">
+                    <label>Tên mẫu ngữ pháp:</label>
+                    <input type="text" id="pattern-title" required placeholder="VD: Câu chữ 把 (把字句)">
+                </div>
+                <div class="input-group">
+                    <label>Khung cấu trúc (hoặc nhập nhanh mẫu như 越A越B rồi bấm AI):</label>
+                    <div class="input-with-btn">
+                        <input type="text" id="pattern-structure" required placeholder="VD: S + 把 + O + V + Kết quả">
+                        <button type="button" id="btn-autofill-pattern" class="btn-autofill" title="Dùng Gemini AI điền mẫu ngữ pháp">
+                            <i class="fas fa-magic"></i> Điền AI
+                        </button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Giải thích tiếng Việt:</label>
+                    <textarea id="pattern-exp-vi" required placeholder="Giải thích cách dùng..."></textarea>
+                </div>
+                <div class="input-group">
+                    <label>English Explanation:</label>
+                    <textarea id="pattern-exp-en" placeholder="English explanation..."></textarea>
+                </div>
+                <div class="form-row-2">
+                    <div class="input-group">
+                        <label>Lỗi thường gặp (VI):</label>
+                        <input type="text" id="pattern-err-vi" placeholder="VD: Quên bổ ngữ sau động từ">
+                    </div>
+                    <div class="input-group">
+                        <label>Common Mistakes (EN):</label>
+                        <input type="text" id="pattern-err-en" placeholder="e.g. Omitting complement">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Từ chức năng liên kết (cách nhau dấu phẩy):</label>
+                    <input type="text" id="pattern-function-words" placeholder="VD: 把, 给" lang="zh-CN">
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <button type="submit" class="btn-success" style="flex: 1;">Lưu mẫu</button>
+                    <button type="button" id="btn-cancel-pattern" class="btn-danger" style="flex: 1;">Hủy</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Dán JSON Import Nhanh -->
+    <div id="json-import-modal" class="modal">
+        <div class="modal-content form-container" style="max-width: 640px;">
+            <h3><i class="fas fa-paste"></i> Dán JSON Import Nhanh</h3>
+            <p class="modal-subtitle">Mục tiêu ưu tiên: <strong id="json-import-target-label">Từ vựng</strong></p>
+            <div class="input-group">
+                <textarea id="json-import-textarea" style="height: 200px; font-family: monospace; font-size: 13px;" placeholder='Dán object JSON v2.0 hoặc mảng JSON [{ "hanzi": ... }] vào đây...'></textarea>
+            </div>
+            <div id="json-import-status" class="json-import-status"></div>
+            <div style="display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap;">
+                <button type="button" id="btn-validate-json" class="btn-autofill"><i class="fas fa-check-double"></i> Kiểm tra JSON</button>
+                <button type="button" id="btn-submit-json-import" class="btn-success" style="flex: 1;"><i class="fas fa-file-import"></i> Nhập dữ liệu</button>
+                <button type="button" id="btn-cancel-json-import" class="btn-danger">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Cài Đặt -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content form-container">
+            <h3>Cài Đặt Hệ Thống</h3>
+            <div class="input-group">
+                <label>Tốc độ đọc: <span id="speed-display" style="color: #4285f4; font-weight: bold;">0.8x</span></label>
+                <input type="range" id="speed-slider" min="0.5" max="1.5" step="0.1" value="0.8" style="width: 100%; margin: 12px 0;">
+            </div>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <button type="button" id="btn-test-audio" class="btn-test-audio">
+                    <i class="fas fa-volume-up"></i> Nghe thử giọng đọc
+                </button>
+            </div>
+
+            <div class="sub-form-box" style="margin-bottom: 20px;">
+                <label class="sub-form-title">🤖 Trợ lý AI Điền tự động (Gemini API):</label>
+                <div class="input-group" style="margin-bottom: 10px;">
+                    <label style="font-size: 13px;">Gemini API Key (lưu riêng trên máy bạn):</label>
+                    <div class="input-with-btn">
+                        <input type="password" id="ai-api-key" autocomplete="off" placeholder="Dán khóa AIza... (để trống = dùng bộ điền cơ bản)">
+                        <button type="button" id="btn-toggle-ai-key" class="btn-autofill" style="background:#6c757d; padding:8px 12px;" title="Hiện/Ẩn Key">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="ai-help-link">
+                        <i class="fas fa-external-link-alt"></i> Lấy Gemini API Key miễn phí tại Google AI Studio
+                    </a>
+                </div>
+                <div class="form-row-2" style="margin-bottom: 10px;">
+                    <div class="input-group" style="margin-bottom: 0;">
+                        <label style="font-size: 13px;">Model AI:</label>
+                        <select id="ai-model-select">
+                            <option value="gemini-2.5-flash">Gemini 2.5 Flash (Chuẩn &amp; chính xác)</option>
+                            <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash Lite (Siêu nhanh)</option>
+                            <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+                        </select>
+                    </div>
+                    <div class="input-group" style="margin-bottom: 0;">
+                        <label style="font-size: 13px;">Ngữ cảnh ví dụ:</label>
+                        <select id="ai-domain-select">
+                            <option value="general">Giao tiếp &amp; HSK</option>
+                            <option value="factory">Kỹ thuật &amp; Nhà máy</option>
+                            <option value="business">Văn phòng &amp; Thương mại</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                    <button type="button" id="btn-test-ai" class="btn-autofill" style="padding:8px 14px;">
+                        <i class="fas fa-plug"></i> Kiểm tra kết nối AI
+                    </button>
+                    <span id="ai-status-text" class="ai-status-text"></span>
+                </div>
+            </div>
+
+            <div class="sub-form-box" style="margin-bottom: 20px;">
+                <label class="sub-form-title">🛠️ Bảo trì dữ liệu từ vựng cũ:</label>
+                <button type="button" id="btn-backfill-pinyin" class="btn-primary" style="width:100%;">
+                    <i class="fas fa-magic"></i> Điền Pinyin ví dụ còn thiếu
+                </button>
+                <div id="backfill-progress-wrap" style="display:none; margin-top: 10px;">
+                    <div class="progress-track">
+                        <div id="backfill-progress-bar" class="progress-fill"></div>
+                    </div>
+                    <div id="backfill-progress-text" class="progress-text"></div>
+                </div>
+            </div>
+
+            <div class="sub-form-box" style="margin-bottom: 20px;">
+                <label class="sub-form-title">💾 Bộ nhớ đệm (Offline Cache):</label>
+                <div id="cache-stats-text" class="cache-stats-text">Đang kiểm tra bộ nhớ đệm...</div>
+                <button type="button" id="btn-clear-resync-cache" class="btn-autofill" style="width:100%; margin-top:8px;">
+                    <i class="fas fa-sync-alt"></i> Làm mới cache &amp; Đồng bộ lại
+                </button>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <button type="button" id="btn-save-settings" class="btn-success" style="flex: 1;">Lưu</button>
+                <button type="button" id="btn-cancel-settings" class="btn-danger" style="flex: 1;">Hủy</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services (Agent 1) -->
+    <script src="js/services/supabase-client.js"></script>
+    <script src="js/services/ai-autofill-service.js"></script>
+    <script src="js/services/autofill-service.js"></script>
+    <script src="js/services/vocab-service.js"></script>
+    <script src="js/services/grammar-service.js"></script>
+    <script src="js/services/sentence-service.js"></script>
+    <script src="js/services/srs-service.js"></script>
+    <script src="js/services/import-export-service.js"></script>
+    <script src="js/services/data-facade.js"></script>
+    <script src="js/services/local-cache-service.js"></script>
+
+    <!-- UI Utils & Modules (Agent 2) -->
+    <script src="js/utils/ui-helpers.js"></script>
+    <script src="js/modules/vocab-ui.js"></script>
+    <script src="js/modules/grammar-ui.js"></script>
+    <script src="js/modules/drill-ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+[
+  {
+    "id": 401,
+    "hanzi": "下午",
+    "pinyin": "xiàwǔ",
+    "type": "Noun",
+    "enDef": "afternoon",
+    "viDef": "buổi chiều"
+  },
+  {
+    "id": 402,
+    "hanzi": "上午",
+    "pinyin": "shàngwǔ",
+    "type": "Noun",
+    "enDef": "morning",
+    "viDef": "buổi sáng"
+  },
+  {
+    "id": 403,
+    "hanzi": "图书馆",
+    "pinyin": "túshūguǎn",
+    "type": "Noun",
+    "enDef": "library",
+    "viDef": "thư viện"
+  },
+  {
+    "id": 404,
+    "hanzi": "换",
+    "pinyin": "huàn",
+    "type": "Verb",
+    "enDef": "to change; to exchange",
+    "viDef": "đổi, thay"
+  },
+  {
+    "id": 405,
+    "hanzi": "小姐",
+    "pinyin": "xiǎojiě",
+    "type": "Noun",
+    "enDef": "Miss; young lady",
+    "viDef": "cô gái"
+  },
+  {
+    "id": 406,
+    "hanzi": "营业员",
+    "pinyin": "yíngyèyuán",
+    "type": "Noun",
+    "enDef": "clerk",
+    "viDef": "nhân viên giao dịch, nhân viên cửa hàng"
+  },
+  {
+    "id": 407,
+    "hanzi": "人民币",
+    "pinyin": "rénmínbì",
+    "type": "Noun",
+    "enDef": "Renminbi (RMB), the official currency of China",
+    "viDef": "đồng Nhân dân tệ"
+  },
+  {
+    "id": 408,
+    "hanzi": "百",
+    "pinyin": "bǎi",
+    "type": "Number",
+    "enDef": "hundred",
+    "viDef": "trăm"
+  },
+  {
+    "id": 409,
+    "hanzi": "千",
+    "pinyin": "qiān",
+    "type": "Number",
+    "enDef": "thousand",
+    "viDef": "nghìn"
+  },
+  {
+    "id": 410,
+    "hanzi": "万",
+    "pinyin": "wàn",
+    "type": "Number",
+    "enDef": "ten thousand",
+    "viDef": "mười nghìn, vạn"
+  },
+  {
+    "id": 411,
+    "hanzi": "美元",
+    "pinyin": "měiyuán",
+    "type": "Noun",
+    "enDef": "US dollar",
+    "viDef": "đô la Mỹ"
+  },
+  {
+    "id": 412,
+    "hanzi": "港币",
+    "pinyin": "gǎngbì",
+    "type": "Noun",
+    "enDef": "Hong Kong dollar",
+    "viDef": "đô la Hồng Kông"
+  },
+  {
+    "id": 413,
+    "hanzi": "日元",
+    "pinyin": "rìyuán",
+    "type": "Noun",
+    "enDef": "Japanese yen",
+    "viDef": "đồng Yên Nhật"
+  },
+  {
+    "id": 414,
+    "hanzi": "韩元",
+    "pinyin": "hányuán",
+    "type": "Noun",
+    "enDef": "South Korean won",
+    "viDef": "đồng Won Hàn"
+  },
+  {
+    "id": 415,
+    "hanzi": "欧元",
+    "pinyin": "ōuyuán",
+    "type": "Noun",
+    "enDef": "euro",
+    "viDef": "đồng Euro"
+  },
+  {
+    "id": 416,
+    "hanzi": "等",
+    "pinyin": "děng",
+    "type": "Verb",
+    "enDef": "to wait",
+    "viDef": "đợi, chờ"
+  },
+  {
+    "id": 417,
+    "hanzi": "一会儿",
+    "pinyin": "yíhuìr",
+    "type": "Phrase",
+    "enDef": "a little while",
+    "viDef": "một lúc, một lát"
+  },
+  {
+    "id": 418,
+    "hanzi": "先生",
+    "pinyin": "xiānsheng",
+    "type": "Noun",
+    "enDef": "Mr.; sir",
+    "viDef": "ông, ngài"
+  },
+  {
+    "id": 419,
+    "hanzi": "数",
+    "pinyin": "shǔ",
+    "type": "Verb",
+    "enDef": "to count",
+    "viDef": "đếm"
+  }
+]

@@ -1,0 +1,402 @@
+[
+  {
+    "id": 701,
+    "hanzi": "帮助",
+    "pinyin": "bāngzhù",
+    "type": "Verb (Động từ)",
+    "enDef": "to help, assistance",
+    "viDef": "giúp, giúp đỡ"
+  },
+  {
+    "id": 702,
+    "hanzi": "报纸",
+    "pinyin": "bàozhǐ",
+    "type": "Noun (Danh từ)",
+    "enDef": "newspaper",
+    "viDef": "tờ báo"
+  },
+  {
+    "id": 703,
+    "hanzi": "别",
+    "pinyin": "bié",
+    "type": "Adv (Trạng từ)",
+    "enDef": "don't",
+    "viDef": "đừng"
+  },
+  {
+    "id": 704,
+    "hanzi": "长",
+    "pinyin": "cháng",
+    "type": "Adj (Tính từ)",
+    "enDef": "long",
+    "viDef": "dài"
+  },
+  {
+    "id": 705,
+    "hanzi": "唱歌",
+    "pinyin": "chànggē",
+    "type": "Verb (Động từ)",
+    "enDef": "to sing a song",
+    "viDef": "hát"
+  },
+  {
+    "id": 706,
+    "hanzi": "出",
+    "pinyin": "chū",
+    "type": "Verb (Động từ)",
+    "enDef": "to go out, to come out",
+    "viDef": "ra, xuất"
+  },
+  {
+    "id": 707,
+    "hanzi": "船",
+    "pinyin": "chuán",
+    "type": "Noun (Danh từ)",
+    "enDef": "boat, ship",
+    "viDef": "thuyền, tàu"
+  },
+  {
+    "id": 708,
+    "hanzi": "次",
+    "pinyin": "cì",
+    "type": "Measure (Lượng từ)",
+    "enDef": "time, occurrence",
+    "viDef": "lần (lượng từ chỉ số lần)"
+  },
+  {
+    "id": 709,
+    "hanzi": "从",
+    "pinyin": "cóng",
+    "type": "Prep (Giới từ)",
+    "enDef": "from",
+    "viDef": "từ (đâu đó)"
+  },
+  {
+    "id": 710,
+    "hanzi": "错",
+    "pinyin": "cuò",
+    "type": "Adj (Tính từ)",
+    "enDef": "wrong, incorrect",
+    "viDef": "sai, lỗi"
+  },
+  {
+    "id": 711,
+    "hanzi": "打篮球",
+    "pinyin": "dǎ lánqiú",
+    "type": "Verb (Động từ)",
+    "enDef": "to play basketball",
+    "viDef": "chơi bóng rổ"
+  },
+  {
+    "id": 712,
+    "hanzi": "大家",
+    "pinyin": "dàjiā",
+    "type": "Pronoun (Đại từ)",
+    "enDef": "everyone",
+    "viDef": "mọi người"
+  },
+  {
+    "id": 713,
+    "hanzi": "但是",
+    "pinyin": "dànshì",
+    "type": "Conj (Liên từ)",
+    "enDef": "but, however",
+    "viDef": "nhưng, nhưng mà"
+  },
+  {
+    "id": 714,
+    "hanzi": "第一",
+    "pinyin": "dì yī",
+    "type": "Noun (Danh từ)",
+    "enDef": "first, number one",
+    "viDef": "thứ nhất, số một"
+  },
+  {
+    "id": 715,
+    "hanzi": "懂",
+    "pinyin": "dǒng",
+    "type": "Verb (Động từ)",
+    "enDef": "to understand",
+    "viDef": "hiểu"
+  },
+  {
+    "id": 716,
+    "hanzi": "对",
+    "pinyin": "duì",
+    "type": "Adj (Tính từ)",
+    "enDef": "right, correct",
+    "viDef": "đúng"
+  },
+  {
+    "id": 717,
+    "hanzi": "房间",
+    "pinyin": "fángjiān",
+    "type": "Noun (Danh từ)",
+    "enDef": "room",
+    "viDef": "căn phòng"
+  },
+  {
+    "id": 718,
+    "hanzi": "非常",
+    "pinyin": "fēicháng",
+    "type": "Adv (Trạng từ)",
+    "enDef": "very, extremely",
+    "viDef": "vô cùng, rất"
+  },
+  {
+    "id": 719,
+    "hanzi": "服务员",
+    "pinyin": "fúwùyuán",
+    "type": "Noun (Danh từ)",
+    "enDef": "waiter, attendant",
+    "viDef": "người phục vụ, nhân viên"
+  },
+  {
+    "id": 720,
+    "hanzi": "高",
+    "pinyin": "gāo",
+    "type": "Adj (Tính từ)",
+    "enDef": "high, tall",
+    "viDef": "cao"
+  },
+  {
+    "id": 721,
+    "hanzi": "告诉",
+    "pinyin": "gàosu",
+    "type": "Verb (Động từ)",
+    "enDef": "to tell",
+    "viDef": "bảo, nói với (ai đó)"
+  },
+  {
+    "id": 722,
+    "hanzi": "哥哥",
+    "pinyin": "gēge",
+    "type": "Noun (Danh từ)",
+    "enDef": "older brother",
+    "viDef": "anh trai"
+  },
+  {
+    "id": 723,
+    "hanzi": "公共汽车",
+    "pinyin": "gōnggòng qìchē",
+    "type": "Noun (Danh từ)",
+    "enDef": "bus",
+    "viDef": "xe buýt"
+  },
+  {
+    "id": 724,
+    "hanzi": "过",
+    "pinyin": "guò",
+    "type": "Verb (Động từ)",
+    "enDef": "to pass, to cross",
+    "viDef": "qua, đi qua"
+  },
+  {
+    "id": 725,
+    "hanzi": "孩子",
+    "pinyin": "háizi",
+    "type": "Noun (Danh từ)",
+    "enDef": "child",
+    "viDef": "đứa trẻ, con cái"
+  },
+  {
+    "id": 726,
+    "hanzi": "好吃",
+    "pinyin": "hǎochī",
+    "type": "Adj (Tính từ)",
+    "enDef": "delicious",
+    "viDef": "ngon (ăn)"
+  },
+  {
+    "id": 727,
+    "hanzi": "黑",
+    "pinyin": "hēi",
+    "type": "Adj (Tính từ)",
+    "enDef": "black, dark",
+    "viDef": "đen, tối"
+  },
+  {
+    "id": 728,
+    "hanzi": "红",
+    "pinyin": "hóng",
+    "type": "Adj (Tính từ)",
+    "enDef": "red",
+    "viDef": "đỏ"
+  },
+  {
+    "id": 729,
+    "hanzi": "欢迎",
+    "pinyin": "huānyíng",
+    "type": "Verb (Động từ)",
+    "enDef": "to welcome",
+    "viDef": "hoan nghênh, chào mừng"
+  },
+  {
+    "id": 730,
+    "hanzi": "回答",
+    "pinyin": "huídá",
+    "type": "Verb (Động từ)",
+    "enDef": "to answer, to reply",
+    "viDef": "trả lời"
+  },
+  {
+    "id": 731,
+    "hanzi": "机场",
+    "pinyin": "jīchǎng",
+    "type": "Noun (Danh từ)",
+    "enDef": "airport",
+    "viDef": "sân bay"
+  },
+  {
+    "id": 732,
+    "hanzi": "件",
+    "pinyin": "jiàn",
+    "type": "Measure (Lượng từ)",
+    "enDef": "measure word for clothing/events",
+    "viDef": "chiếc, kiện (lượng từ cho quần áo, sự việc)"
+  },
+  {
+    "id": 733,
+    "hanzi": "教室",
+    "pinyin": "jiàoshì",
+    "type": "Noun (Danh từ)",
+    "enDef": "classroom",
+    "viDef": "phòng học"
+  },
+  {
+    "id": 734,
+    "hanzi": "介绍",
+    "pinyin": "jièshào",
+    "type": "Verb (Động từ)",
+    "enDef": "to introduce",
+    "viDef": "giới thiệu"
+  },
+  {
+    "id": 735,
+    "hanzi": "进",
+    "pinyin": "jìn",
+    "type": "Verb (Động từ)",
+    "enDef": "to enter",
+    "viDef": "vào, tiến vào"
+  },
+  {
+    "id": 736,
+    "hanzi": "近",
+    "pinyin": "jìn",
+    "type": "Adj (Tính từ)",
+    "enDef": "near, close",
+    "viDef": "gần"
+  },
+  {
+    "id": 737,
+    "hanzi": "就",
+    "pinyin": "jiù",
+    "type": "Adv (Trạng từ)",
+    "enDef": "just, exactly, at once",
+    "viDef": "thì, liền, ngay"
+  },
+  {
+    "id": 738,
+    "hanzi": "觉得",
+    "pinyin": "juéde",
+    "type": "Verb (Động từ)",
+    "enDef": "to feel, to think",
+    "viDef": "cảm thấy"
+  },
+  {
+    "id": 739,
+    "hanzi": "考试",
+    "pinyin": "kǎoshì",
+    "type": "Noun (Danh từ)",
+    "enDef": "exam",
+    "viDef": "kỳ thi, thi cử"
+  },
+  {
+    "id": 740,
+    "hanzi": "可能",
+    "pinyin": "kěnéng",
+    "type": "Adv (Trạng từ)",
+    "enDef": "maybe, possible",
+    "viDef": "có thể, có lẽ"
+  },
+  {
+    "id": 741,
+    "hanzi": "可以",
+    "pinyin": "kěyǐ",
+    "type": "Verb (Động từ)",
+    "enDef": "can, may",
+    "viDef": "có thể (được phép)"
+  },
+  {
+    "id": 742,
+    "hanzi": "课",
+    "pinyin": "kè",
+    "type": "Noun (Danh từ)",
+    "enDef": "class, lesson",
+    "viDef": "bài học, môn học"
+  },
+  {
+    "id": 743,
+    "hanzi": "快",
+    "pinyin": "kuài",
+    "type": "Adj (Tính từ)",
+    "enDef": "fast, quick",
+    "viDef": "nhanh"
+  },
+  {
+    "id": 744,
+    "hanzi": "快乐",
+    "pinyin": "kuàilè",
+    "type": "Adj (Tính từ)",
+    "enDef": "happy",
+    "viDef": "vui vẻ, hạnh phúc"
+  },
+  {
+    "id": 745,
+    "hanzi": "累",
+    "pinyin": "lèi",
+    "type": "Adj (Tính từ)",
+    "enDef": "tired",
+    "viDef": "mệt, mệt mỏi"
+  },
+  {
+    "id": 746,
+    "hanzi": "离",
+    "pinyin": "lí",
+    "type": "Prep (Giới từ)",
+    "enDef": "away from",
+    "viDef": "cách (khoảng cách)"
+  },
+  {
+    "id": 747,
+    "hanzi": "两",
+    "pinyin": "liǎng",
+    "type": "Numeral",
+    "enDef": "two (used with measure words)",
+    "viDef": "hai (dùng trước lượng từ)"
+  },
+  {
+    "id": 748,
+    "hanzi": "路",
+    "pinyin": "lù",
+    "type": "Noun (Danh từ)",
+    "enDef": "road, path",
+    "viDef": "đường, đường đi"
+  },
+  {
+    "id": 749,
+    "hanzi": "旅游",
+    "pinyin": "lǚyóu",
+    "type": "Verb (Động từ)",
+    "enDef": "to travel",
+    "viDef": "du lịch"
+  },
+  {
+    "id": 750,
+    "hanzi": "慢",
+    "pinyin": "màn",
+    "type": "Adj (Tính từ)",
+    "enDef": "slow",
+    "viDef": "chậm"
+  }
+]
